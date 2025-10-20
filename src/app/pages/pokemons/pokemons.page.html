@@ -1,0 +1,19 @@
+<app-header></app-header>
+<div class="container">
+  <div class="top-bar">
+    <app-pokemon-importar (pokemonImportado)="carregarPokemons()"></app-pokemon-importar>
+    <app-pokemon-filtros (filtroMudou)="filtrarPokemons($event)"></app-pokemon-filtros>
+  </div>
+  <div *ngIf="loading" class="loading">
+    <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+    <p>Carregando Pokémons...</p>
+  </div>
+
+  <div class="pokemon-grid" *ngIf="!loading && pokemons.length > 0">
+    <app-pokemon-card *ngFor="let p of pokemonsFiltrados" [pokemon]="p"></app-pokemon-card>
+  </div>
+  <div class="empty-container" *ngIf="!loading && pokemons.length === 0">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" class="pikachu" alt="Pikachu triste" />
+    <p class="empty-text">Nenhum Pokémon capturado ainda.</p>
+  </div>
+</div>
