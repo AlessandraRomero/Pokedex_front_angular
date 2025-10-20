@@ -1,0 +1,373 @@
+//@import '../pokemons/pokemons.page.scss';
+
+.arena-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.arena-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  animation: pulseArena 6s ease-in-out infinite;
+}
+
+@keyframes pulseArena {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.arena-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.8rem;
+  color: #e0dfff;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.arena-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1000px;
+  z-index: 1;
+  justify-items: center;
+}
+
+.battle-slot.horizontal {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  border-radius: 14px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 0 10px rgba(244, 28, 28, 0.4);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.battle-slot.horizontal:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 850px) {
+  .arena-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .battle-slot.horizontal {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 90%;
+  }
+
+  .pokemon-info {
+    align-items: center;
+  }
+
+  .atributos-card {
+    max-width: 90%;
+  }
+}
+
+
+.energy-ring {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 70, 70, 0.25),
+    rgba(255, 255, 255, 0),
+    rgba(80, 180, 255, 0.25)
+  );
+  top: 50%;
+  left: 95px;
+  transform: translate(-50%, -50%);
+  animation: spin 5s linear infinite, ringPulse 1.2s ease-out;
+  filter: blur(3px);
+  z-index: 0;
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0.4;
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.8;
+  }
+}
+
+.pokemon-visual {
+  flex: 0 0 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.pokemon-sprite {
+  width: 140px;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+  animation: summonEntry 0.8s ease-out;
+}
+
+@keyframes summonEntry {
+  0% { transform: translateY(-60px) scale(0.6); opacity: 0; filter: brightness(1.6); }
+  60% { transform: translateY(10px) scale(1.05); opacity: 1; }
+  100% { transform: translateY(0) scale(1); filter: brightness(1); }
+}
+
+.pokemon-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: left;
+  z-index: 2;
+}
+
+.info-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.pokemon-info h3 {
+  margin: 0;
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+}
+
+.tipo {
+  color: #bcaec1;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.habilidades-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0.4rem;
+  max-width: 320px;
+}
+
+.habilidade-badge {
+  font-size: 0.7rem;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.habilidade-badge:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.atributos-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  width: 100%;
+  max-width: 350px;
+  margin-top: 0.3rem;
+}
+
+.atributos-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.atributo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.atributo-nome {
+  font-size: 0.75rem;
+  color: #ccc;
+  width: 80px;
+}
+
+.atributo-barra {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.atributo-preenchimento {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ff914d, #ff5e62);
+  transition: width 0.8s ease-in-out;
+}
+
+.atributo-valor {
+  font-size: 0.7rem;
+  color: #aaa;
+  width: 28px;
+  text-align: right;
+}
+
+.remove-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 50%;
+  z-index: 3;
+  cursor: pointer;
+
+  mat-icon {
+    color: #d7453c;
+    font-size: 20px;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  &:hover mat-icon {
+    transform: scale(1.2);
+    color: #ff5959;
+  }
+
+  &:focus,
+  &:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  ::ng-deep .mat-mdc-button-persistent-ripple::before,
+  ::ng-deep .mat-mdc-button-ripple,
+  ::ng-deep .mat-mdc-focus-indicator {
+    display: none !important;
+  }
+}
+
+.empty-container {
+  text-align: center;
+  color: #ccc;
+  margin-top: 5rem;
+
+  img {
+    width: 160px;
+    opacity: 0.8;
+    animation: pulse 2s infinite;
+  }
+
+  p {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: #aaa;
+  }
+}
+
+.loading {
+  color: #ccc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+
+@media (max-width: 768px) {
+  .battle-slot.horizontal {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.2rem;
+  }
+
+  .pokemon-info {
+    align-items: center;
+  }
+
+  .habilidades-mini {
+    justify-content: center;
+    max-width: 90%;
+  }
+
+  .atributos-card {
+    max-width: 90%;
+  }
+}
+
+::ng-deep .mat-mdc-tooltip.tt-pokedex {
+  background: linear-gradient(90deg, #3b4cca, #5e37f9) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 500;
+  padding: 6px 8px;
+  border-radius: 6px;
+  position: relative !important;
+  box-shadow: 0 2px 8px rgba(210, 201, 248, 0.5);
+}
+
+::ng-deep .mat-mdc-tooltip.tt-pokedex.tt-fav {
+  background: linear-gradient(90deg, #d7453c, #781610) !important;
+}
+
+::ng-deep .mat-mdc-tooltip.tt-pokedex.tt-team {
+  background: linear-gradient(90deg, #050a2c, #2a07c4) !important;
+}
+
+::ng-deep .mat-mdc-tooltip.tt-pokedex::after {
+  content: "";
+  position: absolute;
+  bottom: 80% !important; 
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 2px 8px rgba(210, 201, 248, 0.4);
+  z-index: 10;
+}
+

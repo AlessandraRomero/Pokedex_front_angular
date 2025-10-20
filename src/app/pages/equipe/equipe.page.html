@@ -1,0 +1,75 @@
+<app-header></app-header>
+
+<div class="arena-container">
+  <h2 class="arena-title">⚔️ Equipe de Batalha</h2>
+
+  <div *ngIf="loading" class="loading">
+    <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+    <p>Preparando arena...</p>
+  </div>
+
+  <div *ngIf="!loading && pokemons.length > 0" class="arena-grid">
+    <div *ngFor="let p of pokemons" class="battle-slot horizontal">
+      <div class="energy-ring"></div>
+
+      <div class="pokemon-visual">
+        <img [src]="p.imagem" [alt]="p.nome" class="pokemon-sprite" />
+      </div>
+
+      <div class="pokemon-info">
+        <div class="info-header">
+          <h3>{{ p.nome | titlecase }}</h3>
+          <p class="tipo">{{ getTipoTraduzido(p.tipo) | titlecase }}</p>
+        </div>
+
+        <div *ngIf="p.habilidades?.length" class="habilidades-mini">
+          <span
+            *ngFor="let h of p.habilidades"
+            class="habilidade-badge"
+            [ngStyle]="getTipoStyle(p.tipo)"
+          >
+            {{ h | titlecase }}
+          </span>
+        </div>
+
+        <div class="atributos-card" *ngIf="p.statsAnimadas || p.stats">
+          <div class="atributos-grid">
+            <div
+              class="atributo"
+              *ngFor="let stat of p.statsAnimadas || getStatsList(p)"
+            >
+              <span class="atributo-nome">{{ stat.key | titlecase }}</span>
+              <div class="atributo-barra">
+                <div
+                  class="atributo-preenchimento"
+                  [style.width.%]="stat.normalized"
+                  [ngStyle]="getTipoStyle(p.tipo)"
+                ></div>
+              </div>
+              <span class="atributo-valor">{{ stat.value }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button
+        mat-icon-button
+        class="remove-btn"
+        matTooltip="Remover da equipe"
+        matTooltipClass="tt-pokedex tt-fav"
+        (click)="removerDaEquipe(p)"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && pokemons.length === 0" class="empty-container">
+    <img
+      src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"
+      class="pikachu"
+      alt="Pikachu triste"
+    />
+    <p>Nenhum Pokémon na equipe. Capture alguns e monte sua estratégia!</p>
+  </div>
+</div>
