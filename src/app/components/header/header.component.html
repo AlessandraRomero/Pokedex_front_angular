@@ -1,0 +1,22 @@
+<mat-toolbar color="primary" class="header-toolbar">
+  <div class="logo">
+    <mat-icon>catching_pokemon</mat-icon>
+    <div class="logo-text">
+      <span class="main-title">Pokédex Digital</span>
+      <span class="subtitle">Explore o mundo Pokémon: capture, descubra e monte sua equipe.
+</span>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-links">
+      <button mat-button routerLink="/pokemons" routerLinkActive="active">Pokémons</button>
+      <button mat-button routerLink="/favoritos" routerLinkActive="active">Favoritos</button>
+      <button mat-button routerLink="/equipe-batalha" routerLinkActive="active">Equipe</button>
+    </div>
+
+    <button mat-icon-button (click)="logout()" class="logout">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>
