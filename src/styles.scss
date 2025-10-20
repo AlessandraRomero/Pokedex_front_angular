@@ -1,1 +1,153 @@
-/* You can add global styles to this file, and also import other style files */
+@use './styles/theme' as *;
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+app-root {
+  height: 100%;
+  background: linear-gradient(180deg, #0c1220 0%, #0c1220 100%);
+  color: var(--pokedex-on-background);
+  font-family: 'Roboto', sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+mat-card-title,
+mat-toolbar span,
+button[mat-raised-button] {
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--pokedex-on-background);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(188, 174, 193, 0.3);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(188, 174, 193, 0.6);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(circle at top left, rgba(215, 69, 60, 0.15), transparent 70%);
+  z-index: -1;
+  filter: blur(80px);
+  animation: pulseGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.mat-mdc-card:hover {
+  transform: translateY(-3px);
+}
+
+button[mat-raised-button] {
+  font-weight: 600;
+}
+
+.mat-mdc-snack-bar-container {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+  font-weight: 500 !important;
+}
+
+.snack-center {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 2000 !important;
+  min-width: 260px !important;
+  text-align: center !important;
+  border-radius: 5px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+  font-size: 1rem !important;
+}
+
+.snack-success {
+  background: #0c1220 !important;
+  color: #1a960f !important;
+}
+
+.snack-error {
+  background: #0c1220 !important;
+  color: #6d0c0c !important;
+}
+
+.snack-info {
+  background: #0c1220 !important;
+  color: #9f1111 !important;
+}
+
+::ng-deep .mat-mdc-snack-bar-container .mdc-button {
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  padding: 4px 18px !important;
+  font-weight: 600 !important;
+  color: #fe3c3c !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  transition: all 0.25s ease !important;
+  min-height: 32px !important;
+  line-height: 1 !important;
+}
+
+.mat-mdc-snack-bar-action .mdc-button__label {
+  border-radius: 20px !important;
+}
+
+.snack-success .mat-mdc-snack-bar-action {
+  color: #be1313 !important;
+  border-color: #a5d6a7;
+}
+
+.snack-success .mat-mdc-snack-bar-action:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.snack-error .mat-mdc-snack-bar-action {
+  color: #fff !important;
+  border-color: #ef9a9a;
+}
+
+.snack-error .mat-mdc-snack-bar-action:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.snack-info .mat-mdc-snack-bar-action {
+  color: #fff !important;
+  border-color: #90caf9;
+}
+
+.snack-info .mat-mdc-snack-bar-action:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

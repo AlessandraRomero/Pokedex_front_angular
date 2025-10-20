@@ -1,0 +1,162 @@
+@use '@angular/material' as mat;
+
+:root {
+  --pokedex-primary: #d7453c;       
+  --pokedex-accent: #3b4b66;        
+  --pokedex-warn: #f05454;          
+  --pokedex-background: #050b1b;    
+  --pokedex-surface: #121a2b;      
+  --pokedex-on-primary: #0c1220;    
+  --pokedex-on-accent: #ffffff;
+  --pokedex-on-warn: #ffffff;
+  --pokedex-on-background: #ffffff; 
+  --pokedex-on-surface: #bcaec1;    
+}
+
+@include mat.core();
+
+
+@mixin pokedex-toolbar-theme {
+  .mat-toolbar {
+    background: linear-gradient(90deg, #0c1220, #121a2b);
+    color: var(--pokedex-on-surface);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+}
+
+
+@mixin pokedex-button-theme {
+  .mat-mdc-button,
+  .mat-mdc-raised-button,
+  .mat-mdc-outlined-button,
+  .mat-mdc-unelevated-button,
+  .mat-mdc-fab {
+    background-color: var(--pokedex-primary) !important;
+    border-radius: 50px; 
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 600;
+    padding: 0.55rem 1.4rem;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    box-shadow: none !important;
+
+    &:hover:not(:disabled) {
+      background-color: #b9463e !important;
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      background-color: #b99290 !important;
+      transform: scale(0.97);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .mdc-button__label {
+      color: var(--pokedex-on-primary) !important;
+      text-shadow: none !important;
+      mix-blend-mode: normal !important;
+    }
+  }
+}
+
+
+@mixin pokedex-card-theme {
+  .mat-mdc-card {
+    background-color: var(--pokedex-surface);
+    color: var(--pokedex-on-surface);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+  }
+}
+
+
+.mat-mdc-tooltip.tt-pokedex {
+  background: linear-gradient(90deg, #3b4cca, #5e37f9);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 6px;
+  border-radius: 6px;
+  max-width: 160px;
+  white-space: normal;
+  box-shadow: 0 2px 8px rgba(210, 201, 248, 0.514);
+}
+
+.mat-mdc-tooltip.tt-pokedex.tt-fav {
+  background: linear-gradient(90deg, #d7453c, #781610);
+}
+
+.mat-mdc-tooltip.tt-pokedex.tt-team {
+  background: linear-gradient(90deg, #050a2c, #2a07c4);
+}
+
+.mat-mdc-tooltip.tt-pokedex::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 2px 8px rgba(210, 201, 248, 0.4);
+}
+
+@mixin pokedex-input-theme {
+  .mat-mdc-form-field {
+    color: var(--pokedex-on-surface);
+  }
+
+  .mdc-text-field {
+    background-color: var(--pokedex-surface);
+  }
+
+  .mdc-text-field__input {
+    color: var(--pokedex-on-surface);
+    caret-color: var(--pokedex-primary);
+  }
+
+  .mdc-floating-label {
+    color: rgb(238, 235, 235);
+  }
+
+  .mdc-line-ripple::after {
+    background-color: var(--pokedex-primary);
+  }
+}
+
+@mixin pokedex-spinner-theme {
+  .mat-mdc-progress-spinner circle {
+    stroke: var(--pokedex-primary);
+  }
+}
+
+@mixin pokedex-snackbar-theme {
+  .mat-mdc-snack-bar {
+    background-color: var(--pokedex-surface);
+    color: var(--pokedex-on-surface);
+  }
+}
+
+@include pokedex-toolbar-theme;
+@include pokedex-button-theme;
+@include pokedex-card-theme;
+@include pokedex-input-theme;
+@include pokedex-spinner-theme;
+@include pokedex-snackbar-theme;
