@@ -1,0 +1,24 @@
+export const TIPO_TRADUZIDO: Record<string, string> = {
+  normal: 'Normal',
+  fire: 'Fogo',
+  water: 'Água',
+  electric: 'Elétrico',
+  grass: 'Planta',
+  ice: 'Gelo',
+  fighting: 'Lutador',
+  poison: 'Veneno',
+  ground: 'Terra',
+  flying: 'Voador',
+  psychic: 'Psíquico',
+  bug: 'Inseto',
+  rock: 'Pedra',
+  ghost: 'Fantasma',
+  dragon: 'Dragão',
+  dark: 'Sombrio',
+  steel: 'Aço',
+  fairy: 'Fada'
+};
+
+export function traduzirTipo(tipo: string): string {
+  return TIPO_TRADUZIDO[tipo?.toLowerCase()] || tipo;
+}
