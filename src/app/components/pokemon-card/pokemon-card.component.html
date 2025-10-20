@@ -1,0 +1,33 @@
+<div class="card" [ngClass]="pokemon.tipo"  (click)="abrirDetalhes(pokemon)">
+  <img [src]="pokemon.imagem" alt="{{ pokemon.nome }}">
+  <h3>{{ pokemon.nome | titlecase }}</h3>
+  <p>Tipo: {{ getTipoTraduzido(pokemon.tipo) | titlecase }}</p>
+  <div class="actions">
+   <button
+  mat-icon-button
+  color="warn"
+  (click)="toggleFavorito($event)"
+  [matTooltip]="pokemon.favorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos'"
+  matTooltipPosition="above"
+  matTooltipShowDelay="200"
+  matTooltipHideDelay="100"
+  matTooltipClass="tt-pokedex tt-fav"
+>
+  <mat-icon>{{ pokemon.favorito ? 'favorite' : 'favorite_border' }}</mat-icon>
+</button>
+
+<button
+  mat-icon-button
+  color="accent"
+  (click)="toggleEquipe($event)"
+  [matTooltip]="pokemon.grupo_batalha ? 'Remover da equipe de batalha' : 'Adicionar à equipe de batalha'"
+  matTooltipPosition="above"
+  matTooltipShowDelay="200"
+  matTooltipHideDelay="100"
+  matTooltipClass="tt-pokedex tt-team"
+>
+  <mat-icon>{{ pokemon.grupo_batalha ? 'military_tech' : 'catching_pokemon' }}</mat-icon>
+</button>
+
+  </div>
+</div>
