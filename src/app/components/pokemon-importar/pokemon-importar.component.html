@@ -1,0 +1,24 @@
+<div class="importar-container">
+  <mat-form-field appearance="fill" class="campo-nome">
+    <mat-label>Nome do Pokémon</mat-label>
+    <input
+      matInput
+      [(ngModel)]="nomePokemon"
+      (keyup.enter)="importarPokemon()"
+      placeholder="Ex: pikachu"
+      [disabled]="loading"
+    />
+  </mat-form-field>
+
+  <button
+    mat-raised-button
+    color="accent"
+    class="botao-capturar"
+    (click)="importarPokemon()"
+    [disabled]="loading"
+  >
+    <span>Capturar</span>
+  </button>
+</div>
+
+<mat-hint *ngIf="mensagem" [ngClass]="tipoMensagem">{{ mensagem }}</mat-hint>
