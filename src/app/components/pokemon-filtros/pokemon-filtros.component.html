@@ -1,0 +1,20 @@
+<div class="filtros">
+  <mat-form-field appearance="fill">
+    <mat-label>Pesquisar</mat-label>
+    <input
+      matInput
+      [(ngModel)]="filtroNome"
+      (input)="atualizarFiltro()"
+      placeholder="Filtrar por nome"
+    >
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Geração</mat-label>
+    <mat-select [(ngModel)]="filtroGeracao" (selectionChange)="atualizarFiltro()">
+      <mat-option value="">Todas</mat-option>
+      <mat-option *ngFor="let gen of geracoes" [value]="gen">Geração {{ gen }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+</div>
