@@ -1,0 +1,27 @@
+<app-header></app-header>
+
+<div class="favoritos-container">
+  <h2 class="favoritos-title">Pokémon Favoritos</h2>
+
+  <div *ngIf="loading" class="loading">
+    <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+    <p>Carregando favoritos...</p>
+  </div>
+
+  <div *ngIf="!loading && favoritos.length > 0" class="favoritos-grid">
+    <app-pokemon-card
+      *ngFor="let p of favoritos"
+      [pokemon]="p"
+      (favoritoRemovido)="removerDaLista(p)"
+    ></app-pokemon-card>
+  </div>
+
+  <div *ngIf="!loading && favoritos.length === 0" class="empty-container">
+    <img
+      src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"
+      class="pikachu"
+      alt="Pikachu triste"
+    />
+    <p class="empty-text">Nenhum Pokémon favoritado ainda.</p>
+  </div>
+</div>

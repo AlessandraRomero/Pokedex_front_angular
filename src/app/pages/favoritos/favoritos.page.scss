@@ -1,0 +1,222 @@
+@import '../pokemons/pokemons.page.scss';
+
+.favoritos-container {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.8s ease;
+}
+
+.favoritos-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  color: #ffd95c;
+  text-shadow: 0 0 10px rgba(255, 217, 92, 0.5);
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.favoritos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1200px;
+  justify-items: center;
+  padding: 0 1rem;
+  animation: fadeUp 0.6s ease-in-out;
+}
+
+.favorito-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 1.5rem 1rem;
+  backdrop-filter: blur(8px);
+  color: #fff;
+  width: 100%;
+  max-width: 280px;
+  text-align: center;
+
+  &:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 10px 24px rgba(255,255,255,0.15);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(145deg, rgba(255,255,255,0.05), transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.favorito-card.fire      { background: linear-gradient(135deg, #ff7675cc, #d63031cc); }
+.favorito-card.water     { background: linear-gradient(135deg, #74b9ffcc, #0984e3cc); }
+.favorito-card.grass     { background: linear-gradient(135deg, #55efaccd, #00b894cd); }
+.favorito-card.electric  { background: linear-gradient(135deg, #ffeaa7cc, #fdcb6ecc); }
+.favorito-card.psychic   { background: linear-gradient(135deg, #a29bfecc, #6c5ce7cc); }
+.favorito-card.poison    { background: linear-gradient(135deg, #d980fa, #a55eea); }
+.favorito-card.dark      { background: linear-gradient(135deg, #2d3436, #636e72); }
+.favorito-card.fairy     { background: linear-gradient(135deg, #ffb6f9, #f06292); }
+
+.favorito-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.favorito-img {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+
+  &:hover {
+    transform: scale(1.08);
+    filter: brightness(1.15);
+  }
+}
+
+.favorito-info {
+  text-align: center;
+  margin-top: 0.8rem;
+}
+
+.tipo-badges {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 0.6rem;
+}
+
+.tipo-badge {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: #fff;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.08);
+  }
+}
+
+.favorito-atributos {
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  opacity: 0.9;
+  margin-top: 0.6rem;
+
+  strong {
+    color: #ffd95c;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+
+  button {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+    width: 38px;
+    height: 38px;
+
+    &:hover {
+      transform: scale(1.1);
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 0 15px rgba(194,185,224,0.4);
+    }
+
+    mat-icon {
+      color: #fff;
+      transition: color 0.2s ease;
+    }
+
+    &:hover mat-icon {
+      color: #c4bde7;
+    }
+  }
+
+  button[color="warn"] mat-icon {
+    color: #7c0c0c;
+  }
+  button[color="warn"]:hover mat-icon {
+    color: #b21b1b;
+  }
+
+  button[color="accent"] mat-icon {
+    color: #120068;
+  }
+  button[color="accent"]:hover mat-icon {
+    color: #3c1cbd;
+  }
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(25px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.empty-container {
+  margin-top: 4rem;
+  text-align: center;
+  color: #ccc;
+
+  img {
+    width: 150px;
+    opacity: 0.9;
+    animation: floaty 2.8s ease-in-out infinite;
+  }
+
+  .empty-text {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: #aaa;
+  }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(-10px); opacity: 1; }
+}
+
+/* 📱 Responsividade */
+@media (max-width: 768px) {
+  .favoritos-title {
+    font-size: 1.7rem;
+  }
+
+  .favorito-img {
+    width: 110px;
+    height: 110px;
+  }
+
+  .favoritos-grid {
+    gap: 1.5rem;
+  }
+}
