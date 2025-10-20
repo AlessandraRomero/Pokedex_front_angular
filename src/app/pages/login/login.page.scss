@@ -1,0 +1,135 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #0c1220 0%, #0a0f1a 100%);
+}
+
+.pokeball-bg {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-image: url('https://purepng.com/public/uploads/large/purepng.com-pokeballpokeballdevicepokemon-ballpokemon-capture-ball-1701527825731uw3z1.png'); /* 🎯 URL externa */
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  opacity: 0.15;
+  filter: blur(8px) brightness(1.2) saturate(130%);
+  animation: spin 30s linear infinite;
+  z-index: 0;
+}
+
+mat-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(24, 23, 28, 0.45);
+  backdrop-filter: blur(6px);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(244, 53, 53, 0.236);
+  padding: 2.2rem 2.8rem;
+  width: 420px;
+  color: #fff;
+  animation: fadeIn 0.6s ease-in-out;
+  border: 1px solid rgba(140, 120, 255, 0.08);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+
+  &:hover {
+    background: rgba(24, 23, 28, 0.55);
+    box-shadow: 0 10px 40px rgba(255, 21, 0, 0.35);
+  }
+}
+
+mat-card-title {
+  text-align: center;
+  margin-bottom: 1.8rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 1.2rem;
+
+  .mdc-text-field--filled {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+  }
+
+  .mdc-text-field--filled:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .mdc-text-field--focused {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 8px rgba(227, 161, 161, 0.3);
+  }
+
+  .mdc-line-ripple::after {
+    background-color: #d7453c;
+  }
+
+  input.mat-mdc-input-element {
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  mat-label {
+    color: #d7453c;
+  }
+}
+
+button[mat-raised-button] {
+  width: 100%;
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 0.8rem 0;
+  border-radius: 50px;
+  background: #d7453c;
+  color: #f8f8f8;
+  box-shadow: 0 3px 10px rgba(210, 17, 17, 0.25);
+  transition: all 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 4px 16px rgba(255, 85, 85, 0.4);
+  }
+
+  &:active {
+    transform: translateY(1px);
+    filter: brightness(0.9);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
