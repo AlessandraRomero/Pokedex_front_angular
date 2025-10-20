@@ -1,0 +1,61 @@
+<app-header></app-header>
+
+<div class="detalhes-container" *ngIf="!loading && pokemon">
+    <div class="pokemon-wrapper">
+        <div class="pokemon-aura" [ngClass]="pokemon.tipo"></div>
+        <img [src]="pokemon.imagem" [alt]="pokemon.nome" class="detalhes-img" />
+    </div>
+
+    <h2 [ngClass]="pokemon.tipo">
+        #{{ pokemon.codigo }} {{ pokemon.nome | titlecase }}
+    </h2>
+
+    <div class="tipos">
+        <span class="tipo-badge" [ngClass]="pokemon.tipo">{{ getTipoTraduzido(pokemon.tipo) }}</span>
+        <span *ngIf="pokemon.tipo_secundario" class="tipo-badge" [ngClass]="pokemon.tipo_secundario">
+            {{ getTipoTraduzido(pokemon.tipo_secundario) }}
+        </span>
+    </div>
+
+    <div class="infos-grid">
+        <div><strong>Espécie:</strong> {{ pokemon.especie }}</div>
+        <div><strong>Altura:</strong> {{ pokemon.altura }} m</div>
+        <div><strong>Peso:</strong> {{ pokemon.peso }} kg</div>
+        <div><strong>Habitat:</strong> {{ pokemon.habitat || 'Desconhecido' }}</div>
+        <div><strong>Experiência Base:</strong> {{ pokemon.base_experiencia || '—' }}</div>
+        <div><strong>Geração:</strong> {{ pokemon.geracao || '—' }}</div>
+
+        <div class="habilidades-inline" *ngIf="pokemon.habilidades?.length" [ngClass]="pokemon.tipo">
+            <strong>Habilidades:</strong>
+            <div class="habilidades-tags">
+                <span class="habilidade-tag" *ngFor="let habilidade of pokemon.habilidades">
+                    {{ habilidade | titlecase }}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <p class="descricao">{{ pokemon.descricao || 'Sem descrição disponível.' }}</p>
+    <div class="atributos-card" *ngIf="pokemon?.stats">
+        <h3>Atributos Base</h3>
+        <div class="atributos-grid" [ngClass]="pokemon.tipo">
+            <div class="atributo" *ngFor="let stat of getStatsList()">
+                <span class="atributo-nome">{{ stat.key | titlecase }}</span>
+                <div class="atributo-barra">
+                    <div class="atributo-preenchimento" [style.width.%]="stat.value / 2"></div>
+                </div>
+                <span class="atributo-valor">{{ stat.value }}</span>
+            </div>
+        </div>
+    </div>
+
+    <button mat-raised-button color="accent" routerLink="/pokemons" class="voltar-btn">
+        <mat-icon>arrow_back</mat-icon>
+        Voltar
+    </button>
+</div>
+
+<div *ngIf="loading" class="loading">
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+    <p>Carregando detalhes...</p>
+</div>
